@@ -20,7 +20,13 @@ class UploadResponse(BaseModel):
 class RouteDecision(BaseModel):
     route: Literal["general_chat", "knowledge_or_action"] = Field(
         ...,
-        description="Choose 'general_chat' for greetings/chitchat. Choose 'knowledge_or_action' for document questions, web search, calculations, or actions/tools."
+        description="Choose 'general_chat' ONLY for greetings/chitchat/identity questions. Choose 'knowledge_or_action' for document questions, web search, calculations, or actions/tools."
+    )
+
+class RewrittenQueries(BaseModel):
+    queries: List[str] = Field(
+        ...,
+        description="2 to 3 clean, formal English search queries derived from the user's input (translating Hinglish/Hindi if needed) for optimal document retrieval."
     )
 
 class GradeDocuments(BaseModel):

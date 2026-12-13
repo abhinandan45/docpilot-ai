@@ -1,3 +1,4 @@
+import os
 import json
 import uuid
 from datetime import datetime
@@ -21,7 +22,7 @@ def draft_professional_email(recipient_role: str, subject: str, body_points: str
 
 @tool
 def create_support_ticket(department: str, issue_summary: str, priority: str = "Medium") -> str:
-    """Creates an internal IT or HR support ticket and returns Ticket ID."""
+    """Creates an internal IT or HR support ticket, persists it to storage, and returns Ticket ID."""
     ticket_id = f"TKT-{uuid.uuid4().hex[:6].upper()}"
     record = {
         "ticket_id": ticket_id,
@@ -29,8 +30,21 @@ def create_support_ticket(department: str, issue_summary: str, priority: str = "
         "priority": priority,
         "summary": issue_summary,
         "status": "OPEN",
-        "created_at": datetime.now().isoformat()
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M")
     }
+
+    tickets = []
+    if os.path.exists(settings.TICKETS_PATH):
+        try:
+            with open(settings.TICKETS_PATH, "r", encoding="utf-8") as f:
+                tickets = json.load(f)
+        except Exception:
+            tickets = []
+
+    tickets.insert(0, record)
+    with open(settings.TICKETS_PATH, "w", encoding="utf-8") as f:
+        json.dump(tickets, f, indent=2)
+
     return f"Support Ticket Created: {json.dumps(record)}"
 
 @tool

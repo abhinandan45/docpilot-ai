@@ -1,2 +1,29 @@
+# Environment Variables & Secrets (Sabse Zaroori)
 .env
+.env.*
+
+# Virtual Environments
 myvenv/
+venv/
+.venv/
+env/
+
+# Local Databases, Vector Indexes & Runtime Storage
+storage/
+*.db
+*.sqlite3
+*.pkl
+
+# Python Cache & Build Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
